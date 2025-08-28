@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Capacitor Mobile App</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            overflow: hidden;
+        }
+        
+        .screen-container {
+            position: relative;
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden;
+        }
+        
+        .screen {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            padding: 2rem;
+        }
+        
+        .screen.hidden {
+            transform: translateX(100%);
+        }
+        
+        .screen.active {
+            transform: translateX(0);
+        }
+        
+        .screen-content {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            text-align: center;
+            max-width: 400px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+        
+        h1 {
+            color: #333;
+            margin-bottom: 1rem;
+            font-size: 2rem;
+        }
+        
+        p {
+            color: #666;
+            margin-bottom: 2rem;
+            line-height: 1.6;
+        }
+        
+        .input-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .input-field {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #e1e5e9;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+            margin-bottom: 1rem;
+        }
+        
+        .input-field:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        
+        .button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 25px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: transform 0.2s;
+            margin: 0.5rem;
+            width: 100%;
+        }
+        
+        .button:hover {
+            transform: translateY(-2px);
+        }
+        
+        .button.secondary {
+            background: linear-gradient(135deg, #6c757d 0%, #495057 100%);
+        }
+        
+        .status {
+            margin-top: 1rem;
+            padding: 1rem;
+            background: #f8f9fa;
+            border-radius: 10px;
+            color: #666;
+        }
+        
+        .result {
+            background: #e8f5e8;
+            border: 1px solid #28a745;
+            border-radius: 10px;
+            padding: 1rem;
+            margin: 1rem 0;
+            color: #155724;
+        }
+        
+        .navigation-indicator {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(0,0,0,0.7);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            z-index: 1000;
+        }
+        
+        .screen-transition {
+            animation: slideIn 0.4s ease-out;
+        }
+        
+        @keyframes slideIn {
+            from {
+                transform: translateX(100%);
+            }
+            to {
+                transform: translateX(0);
+            }
+        }
+    </style>
+  <script type="module" crossorigin src="/assets/main-1ef99765.js"></script>
+</head>
+<body>
+    <div class="navigation-indicator" id="navIndicator">Screen 1 of 2</div>
+    
+    <div class="screen-container">
+        <!-- First Screen -->
+        <div class="screen active" id="screen1">
+            <div class="screen-content">
+                <h1>📝 Input Form</h1>
+                <p>Enter your information below and submit to navigate to the second screen.</p>
+                
+                <div class="input-group">
+                    <input type="text" id="userInput" class="input-field" placeholder="Enter your name or message..." maxlength="50">
+                </div>
+                
+                <button class="button" onclick="navigateToScreen('screen2')">Submit & Navigate</button>
+                <button class="button secondary" onclick="showAlert()">Show Alert</button>
+                
+                <div class="status" id="status">
+                    Ready to navigate! Enter some text above.
+                </div>
+            </div>
+        </div>
+
+        <!-- Second Screen -->
+        <div class="screen hidden" id="screen2">
+            <div class="screen-content">
+                <h1>✅ Second Screen</h1>
+                <p>Welcome to the second screen! Here's what you submitted:</p>
+                
+                <div class="result" id="result">
+                    <!-- Result will be displayed here -->
+                </div>
+                
+                <button class="button" onclick="navigateToScreen('screen1')">Go Back</button>
+                <button class="button secondary" onclick="getDeviceInfo()">Device Info</button>
+                
+                <div class="status" id="status2">
+                    You can navigate back to the first screen or check device info.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    
+</body>
+</html>
+
